@@ -1,6 +1,95 @@
 {
   "data": [
     {
+      "id": "hsley13-shardline",
+      "name": "Shardline",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "url": "https://github.com/HSley13/Shardline",
+      "description": "Clúster distribuido de inferencia de IA que se equilibra solo, construido como proyecto del curso de Sistemas Distribuidos, que ejecuta una red neuronal entrenada en máquinas de distintas velocidades y la mantiene rápida mientras se ralentizan, se cuelgan, fallan o se unen: escrito en Go con streams gRPC, reequilibra el trabajo según el rendimiento medido, saca trabajo de tareas que ya están en ejecución sin calcular nada dos veces, detecta caídas y bloqueos sin perder ningún trabajo y permite que cualquier computadora se una por internet, desplegado en vivo en una Raspberry Pi 5.",
+      "isFork": false,
+      "tagline": "¿Qué pasa cuando una máquina de un clúster se ralentiza a mitad de un trabajo? Aquí, una máquina libre se encarga de la parte a la que aún no llegó, así el trabajo termina a tiempo y nada se calcula dos veces.",
+      "importance": "La mayoría de los planificadores reparten el trabajo entre tareas: cuando una tarea empieza en una máquina, se queda allí, así que una máquina que se ralentiza o se ocupa retrasa todo el trabajo, o recibe una copia duplicada que rehace lo suyo. Shardline saca trabajo de la tarea que ya está en ejecución, en un punto de corte que elige la propia máquina lenta, y cada afirmación se mide en vivo sobre hardware real. Convierte las máquinas que la gente ya tiene, PCs de laboratorio, laptops, placas pequeñas, en un solo servicio de inferencia en lugar de un gran servidor, y está funcionando ahora mismo en una Raspberry Pi 5 que cualquiera puede ver, o a la que puede unirse con un solo comando.",
+      "highlights": [
+        "Diseñé el robo de trabajo a mitad de tarea entre máquinas: cuando un worker termina antes, el worker más lento cede la cola no iniciada de su rango en ejecución, cortándola según su ritmo real para que ambos terminen juntos; a diferencia de las colas de tareas o la ejecución especulativa, una ralentización se absorbe en el mismo trabajo y ningún elemento se calcula dos veces",
+        "Lo medí en una Raspberry Pi 5 con uno de cuatro workers de pronto 3 veces más lento: 852 ms en lugar de 1.782 ms en los primeros 10 segundos, estabilizándose en 793 ms frente a un mejor valor posible de 805 ms, mientras un plan fijo se queda en 1.851 ms",
+        "Construí un bucle de reequilibrio guiado por la desviación del rendimiento medido: una desviación superior al 20% en dos comprobaciones seguidas de 5 segundos, un enfriamiento de 10 segundos y un mínimo del 1% evitan que oscile sin dejar de notar una recuperación",
+        "Distinguí caídas de bloqueos: un stream gRPC roto se sospecha en 0,05 s y uno silencioso tras 3 latidos perdidos (6 s); el trabajo pendiente se reasigna con un nuevo número de intento y las respuestas tardías se descartan, así que ninguno de los 1.040 trabajos medidos se perdió ni fue incorrecto",
+        "Permití que cualquier computadora se una al clúster en marcha por internet, llevando el stream gRPC del worker dentro de un WebSocket en la propia dirección HTTPS del panel; una laptop real que se unió tomó el 47% del trabajo, porque midió 1,8 veces más rápida que el worker más rápido de la Pi aunque ambos declaraban la misma velocidad",
+        "Lo entregué como un único binario de Go con un lanzador de un solo comando para macOS, Linux y Windows, un panel en vivo bilingüe con inicio de sesión, consentimiento y contraseñas con hash PBKDF2, y un despliegue permanente en Docker sobre una Raspberry Pi 5 detrás de un túnel de Cloudflare",
+        "Lo respaldé con 97 pruebas y CI en Linux, macOS y Windows; las predicciones del modelo son idénticas bit a bit en ARM y x86, así que cualquier nodo puede verificar a cualquier otro"
+      ],
+      "languages": [
+        {
+          "name": "Go",
+          "iconifyClass": "simple-icons:go"
+        },
+        {
+          "name": "Docker",
+          "iconifyClass": "simple-icons:docker"
+        },
+        {
+          "name": "Raspberry Pi",
+          "iconifyClass": "simple-icons:raspberrypi"
+        }
+      ],
+      "images": [
+        {
+          "src": "projects/shardline/01-dashboard.webp",
+          "caption": "El panel en vivo: latencia de los trabajos, precisión del modelo, escenarios medidos con un clic y gráficas en vivo del rendimiento de cada worker y de la latencia."
+        },
+        {
+          "src": "projects/shardline/02-work-stealing.webp",
+          "caption": "Medium ralentizado 3 veces: los workers libres toman miles de sus imágenes no iniciadas en segundos, y luego el coordinador reequilibra su parte del 30,8% al 12,9%."
+        },
+        {
+          "src": "projects/shardline/03-results.webp",
+          "caption": "Medido en la Raspberry Pi 5 con un worker 3 veces más lento: el robo a mitad de tarea reduce la latencia a la mitad en los primeros 10 segundos y se estabiliza en el mejor valor posible."
+        },
+        {
+          "src": "projects/shardline/04-rebalancing.webp",
+          "caption": "Rendimiento por worker y latencia de los trabajos: medium se ralentiza, su parte se reduce en la línea discontinua de reequilibrio y la latencia vuelve a bajar."
+        },
+        {
+          "src": "projects/shardline/05-crash.webp",
+          "caption": "Una caída en el registro de eventos: el worker se sospecha en cuanto se rompe su stream y su rango pendiente se reparte entre los demás."
+        },
+        {
+          "src": "projects/shardline/06-laptop-joins.webp",
+          "caption": "Una laptop real se unió al clúster de la Pi por internet y tomó el 47% del trabajo, solo a partir de mediciones."
+        },
+        {
+          "src": "projects/shardline/07-sign-up.webp",
+          "caption": "Creación de una cuenta: la página dice exactamente qué se guarda y pide consentimiento antes de que la cuenta exista."
+        }
+      ],
+      "howItWorks": [
+        {
+          "title": "Un coordinador, workers que se conectan hacia afuera",
+          "body": "Cada worker mantiene un stream gRPC bidireccional con el coordinador, con mensajes Protobuf: los trabajos y las solicitudes de robo bajan, los latidos y los resultados suben. Como los workers se conectan hacia afuera, solo el coordinador tiene que ser accesible, así que los workers pueden estar detrás de cualquier router."
+        },
+        {
+          "title": "IA real, repartida según la velocidad medida",
+          "body": "Cada trabajo son 1.000 imágenes de dígitos manuscritos clasificadas por una red entrenada en scikit-learn (64 → 1024 → 512 → 10, 98,9% de precisión) y ejecutada con inferencia escrita a mano en Go. El coordinador reparte las imágenes en proporción al rendimiento medido de cada worker, con redondeo por mayor resto para que las cantidades siempre sumen el total."
+        },
+        {
+          "title": "Reequilibrio entre trabajos",
+          "body": "Cada 5 segundos el coordinador compara la parte medida de cada worker con la asignada. Solo reequilibra cuando la desviación relativa supera el 20% en dos comprobaciones seguidas, como mucho cada 10 segundos, y cada worker conserva al menos el 1% para que se note su recuperación."
+        },
+        {
+          "title": "Robo dentro de un trabajo en ejecución",
+          "body": "Cuando un worker entrega su último rango, el coordinador elige el rango que se espera que termine último y pide a su worker que ceda la cola, enviando la velocidad del worker libre. El worker lento conserva la parte que su ritmo real puede terminar a tiempo, calcula en bloques de 4 y responde por el mismo stream ordenado, así que su respuesta siempre llega antes que su resultado acortado."
+        },
+        {
+          "title": "Caídas, bloqueos y fencing",
+          "body": "Un stream roto es una caída, sospechada de inmediato; los latidos ausentes son un bloqueo, sospechado tras 6 segundos; ambos se declaran muertos a los 10. El trabajo pendiente pasa a los workers vivos con un nuevo número de intento y, como la inferencia es una función pura, gana la primera respuesta para cada imagen."
+        },
+        {
+          "title": "Unirse desde cualquier lugar, observado en vivo",
+          "body": "Un worker invitado llega al coordinador a través de la dirección web del panel, con gRPC dentro de un WebSocket, así que funciona a través del túnel de Cloudflare de la Pi. El panel transmite cada decisión con Server-Sent Events, en inglés y chino, detrás de cuentas protegidas por contraseña y con consentimiento."
+        }
+      ]
+    },
+    {
       "id": "hsley13-robot-arm-analyzer",
       "name": "Robot Arm Load Analyzer",
       "createdAt": "2026-10-26T00:00:00Z",
