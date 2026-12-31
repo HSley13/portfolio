@@ -1,6 +1,95 @@
 {
   "data": [
     {
+      "id": "hsley13-shardline",
+      "name": "Shardline",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "url": "https://github.com/HSley13/Shardline",
+      "description": "Self-balancing distributed AI inference cluster, built as the term project for Distributed Systems, that runs a trained neural network across machines of different speeds and keeps it fast while they slow down, hang, crash or join: written in Go with gRPC streams, it re-balances work from measured throughput, moves work out of tasks that are already running without computing anything twice, detects crashes and hangs without losing a job, and lets any computer join over the internet, deployed live on a Raspberry Pi 5.",
+      "isFork": false,
+      "tagline": "What happens when one machine in a cluster slows down halfway through a job? Here, an idle machine takes over the part it has not reached yet, so the job still finishes on time and nothing is computed twice.",
+      "importance": "Most schedulers balance work between tasks: once a task starts on a machine it stays there, so one machine that throttles or gets busy holds up the whole job, or gets a duplicate copy that redoes its work. Shardline moves work out of the task that is already running, at a cut the slow machine chooses itself, and every claim is measured live on real hardware. It turns machines people already have, lab PCs, laptops, small boards, into one inference service instead of one big server, and it is running right now on a Raspberry Pi 5 that anyone can watch, or join with one command.",
+      "highlights": [
+        "Designed mid-task work stealing across machines: when a worker finishes early, the slowest worker gives up the unstarted tail of its running range, cutting it from its own live pace so both finish together; unlike task queues or speculative execution, a slowdown is absorbed in the same job and no item is computed twice",
+        "Measured it on a Raspberry Pi 5 with one of four workers suddenly 3x slower: 852 ms instead of 1,782 ms in the first 10 seconds, settling at 793 ms against a best possible of 805 ms, while a fixed plan stays at 1,851 ms",
+        "Built a drift-driven re-balancing loop over measured throughput: drift above 20% on two consecutive 5-second checks, a 10-second cooldown and a 1% floor keep it from oscillating while still noticing a recovery",
+        "Told crashes from hangs: a broken gRPC stream is suspected in 0.05 s and a silent one after 3 missed heartbeats (6 s); unfinished work is reassigned under a new attempt number and late answers are fenced off, so none of 1,040 measured jobs was lost or wrong",
+        "Let any computer join the running cluster over the internet by carrying the worker's gRPC stream inside a WebSocket on the dashboard's own HTTPS address; a real laptop that joined took 47% of the work, because it measured 1.8x faster than the Pi's fastest worker although both declared the same speed",
+        "Shipped it as one Go binary with a one-command launcher for macOS, Linux and Windows, a bilingual live dashboard with sign-in, consent and PBKDF2-hashed passwords, and a permanent Docker deployment on a Raspberry Pi 5 behind a Cloudflare tunnel",
+        "Backed it with 97 tests and CI on Linux, macOS and Windows; the model's predictions are bit-identical on ARM and x86, so any node can verify any other"
+      ],
+      "languages": [
+        {
+          "name": "Go",
+          "iconifyClass": "simple-icons:go"
+        },
+        {
+          "name": "Docker",
+          "iconifyClass": "simple-icons:docker"
+        },
+        {
+          "name": "Raspberry Pi",
+          "iconifyClass": "simple-icons:raspberrypi"
+        }
+      ],
+      "images": [
+        {
+          "src": "projects/shardline/01-dashboard.webp",
+          "caption": "The live dashboard: job latency, the model's accuracy, one-click measured scenarios, and live charts of every worker's throughput and the job latency."
+        },
+        {
+          "src": "projects/shardline/02-work-stealing.webp",
+          "caption": "Medium slowed 3x: idle workers take over thousands of its unstarted images within seconds, then the coordinator re-balances its share from 30.8% to 12.9%."
+        },
+        {
+          "src": "projects/shardline/03-results.webp",
+          "caption": "Measured on the Raspberry Pi 5 with one worker 3x slower: mid-task stealing halves latency in the first 10 seconds and settles at the best possible."
+        },
+        {
+          "src": "projects/shardline/04-rebalancing.webp",
+          "caption": "Throughput per worker and job latency: medium slows down, its share is cut at the dashed re-balance line, and latency comes back down."
+        },
+        {
+          "src": "projects/shardline/05-crash.webp",
+          "caption": "A crash in the event log: the worker is suspected as soon as its stream breaks, and its unfinished range is split over the others."
+        },
+        {
+          "src": "projects/shardline/06-laptop-joins.webp",
+          "caption": "A real laptop joined the Pi's cluster over the internet and took 47% of the work, from measurements alone."
+        },
+        {
+          "src": "projects/shardline/07-sign-up.webp",
+          "caption": "Creating an account: the page says exactly what is stored and asks for consent before the account exists."
+        }
+      ],
+      "howItWorks": [
+        {
+          "title": "One coordinator, workers that dial out",
+          "body": "Each worker keeps one bidirectional gRPC stream to the coordinator, with Protobuf messages: jobs and steal requests go down, heartbeats and results come back up. Because workers connect out, only the coordinator has to be reachable, so workers can sit behind any router."
+        },
+        {
+          "title": "Real AI, split by measured speed",
+          "body": "Each job is 1,000 handwritten-digit images classified by a network trained in scikit-learn (64 → 1024 → 512 → 10, 98.9% accuracy) and run by hand-written Go inference. The coordinator splits the images in proportion to each worker's measured throughput, with largest-remainder rounding so the counts always add up."
+        },
+        {
+          "title": "Re-balancing between jobs",
+          "body": "Every 5 seconds the coordinator compares each worker's measured share with its assigned share. It re-balances only when the relative drift stays above 20% on two checks in a row, at most every 10 seconds, and every worker keeps at least 1% so its recovery is seen."
+        },
+        {
+          "title": "Stealing inside a running job",
+          "body": "When a worker delivers its last range, the coordinator picks the range expected to finish last and asks its worker to give up the tail, sending the idle worker's rate. The slow worker keeps the share its live pace can finish in time, computes in blocks of 4 and answers on the same ordered stream, so its reply always arrives before its shortened result."
+        },
+        {
+          "title": "Crashes, hangs and fencing",
+          "body": "A broken stream is a crash, suspected at once; missing heartbeats are a hang, suspected after 6 seconds; both are dead after 10. Unfinished work moves to the live workers under a new attempt number, and since inference is a pure function, the first answer for each image wins."
+        },
+        {
+          "title": "Joining from anywhere, watched live",
+          "body": "A guest worker reaches the coordinator through the dashboard's web address, with gRPC tunnelled inside a WebSocket, so it works through the Pi's Cloudflare tunnel. The dashboard streams every decision over Server-Sent Events, in English and Chinese, behind consented, password-protected accounts."
+        }
+      ]
+    },
+    {
       "id": "hsley13-robot-arm-analyzer",
       "name": "Robot Arm Load Analyzer",
       "createdAt": "2026-10-26T00:00:00Z",
