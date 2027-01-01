@@ -43,7 +43,6 @@ const skills = {
   data: [
     {
       title: "Systems & Backend",
-      fileName: "DataScienceImg",
       skills: [
         "Architecting high-performance C++ backends and REST APIs with Drogon and Go",
         "Building local-first, concurrent systems: lock-free signal buses, rule engines, and POSIX-level filesystems via FUSE",
@@ -79,7 +78,6 @@ const skills = {
     },
     {
       title: "Full Stack Development",
-      fileName: "FullStackImg",
       skills: [
         "Building responsive, production web front ends with React and TypeScript",
         "Developing cross-platform mobile applications with React Native (Expo)",
@@ -130,7 +128,6 @@ const skills = {
     },
     {
       title: "Cloud & Data",
-      fileName: "CloudInfraImg",
       skills: [
         "Deploying and operating services across AWS, GCP, and Cloudflare",
         "Running fully automated CI/CD pipelines via GitHub Actions",
@@ -182,10 +179,6 @@ const skills = {
   ],
 };
 
-const competitiveSites = {
-  competitiveSites: [],
-};
-
 const degrees = {
   degrees: [
     {
@@ -211,27 +204,6 @@ const degrees = {
   ],
 };
 
-const certifications = {
-  certifications: [
-    {
-      title: "Best Conference Paper Award",
-      subtitle: "ICKII 2026 · IEEE Tainan Section Sensors Council",
-      logo_path: "ickii_best_paper_award.png",
-      certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
-      alt_name: "ICKII Best Paper Award",
-      color_code: "#FFFFFF",
-    },
-    {
-      title: "Undergraduate Project Excellence Award",
-      subtitle: "National Dong Hwa University · CSIE",
-      logo_path: "ndhu_excellence_award.png",
-      certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
-      alt_name: "NDHU Excellence Award",
-      color_code: "#FFFFFF",
-    },
-  ],
-};
-
 const spokenLanguages = {
   languages: [
     { name: "French", level: "Native" },
@@ -242,29 +214,40 @@ const spokenLanguages = {
 };
 
 const experience = {
-  title: "Experience",
+  title: "Achievements",
   subtitle: "Awards and Competitions",
   description:
-    "I build production systems spanning C++ backends, mobile apps, and deep learning pipelines. Alongside coursework, I compete in data science competitions.",
-  header_image_path: "experience.svg",
+    "Recognition for research, engineering and data science work, with the original certificates attached.",
   sections: [
     {
-      title: "Awards",
-      work: true,
+      id: "awards",
+      title: "Honors & Awards",
       experiences: [
         {
-          title: "Undergraduate Project Excellent Award",
-          company: "National Dong Hwa University",
+          title: "Best Conference Paper Award",
+          company: "ICKII 2026 · IEEE Tainan Section Sensors Council",
+          duration: "Aug 2026",
+          location: "Sendai, Japan",
+          description:
+            "Best paper at the 9th International Conference on Knowledge Innovation and Invention for “Maestro: A Lightweight Hand Gesture Recognition System for Touchless Presentation Control”.",
+          certificate_image: "ickii_best_paper_award.png",
+          certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
+        },
+        {
+          title: "Undergraduate Project Excellence Award",
+          company: "National Dong Hwa University · CSIE",
           company_url: "https://web.ndhu.edu.tw/",
           duration: "May 2026",
           location: "Hualien, Taiwan",
           description:
-            "Awarded for Maestro, a two-stream BiLSTM real-time gesture classification system for hands-free presentation control.",
-          color: "#9b1578",
+            "Awarded at the CSIE Undergraduate Project Exhibition for Maestro, a two-stream BiLSTM real-time gesture classification system for hands-free presentation control.",
+          certificate_image: "ndhu_excellence_award.png",
+          certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
         },
       ],
     },
     {
+      id: "competitions",
       title: "Competitions",
       experiences: [
         {
@@ -285,7 +268,7 @@ const experience = {
 const projectsHeader = {
   title: "Projects",
   description:
-    "Production systems across C++ backends, mobile and web full-stack platforms, and deep learning pipelines, most built and shipped end to end.",
+    "Selected work across distributed systems, robotics simulation, computer vision and full-stack apps, each designed, built and shipped end to end.",
   avatar_image_path: "projects_image.svg",
 };
 
@@ -333,9 +316,7 @@ const portfolioData = {
   greeting,
   socialMediaLinks,
   skills,
-  competitiveSites,
   degrees,
-  certifications,
   spokenLanguages,
   experience,
   projectsHeader,

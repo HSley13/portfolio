@@ -10,7 +10,6 @@ function SeoHeader() {
     socialMediaLinks,
     experience,
     contactPageData,
-    certifications,
   } = portfolio;
   let sameAs = [];
   socialMediaLinks
@@ -25,20 +24,11 @@ function SeoHeader() {
   let mail = socialMediaLinks
     .find((media) => media.link.startsWith("mailto"))
     .link.substring("mailto:".length);
-  let job = experience.sections
-    ?.find((section) => section.work)
-    ?.experiences?.at(0);
+  const awards = experience.sections
+    .filter((section) => section.id === "awards")
+    .flatMap((section) => section.experiences)
+    .map((award) => `${award.title}, ${award.company} (${award.duration})`);
 
-  let credentials = [];
-  certifications.certifications.forEach((certification) => {
-    credentials.push({
-      "@context": "https://schema.org",
-      "@type": "EducationalOccupationalCredential",
-      url: certification.certificate_link,
-      name: certification.title,
-      description: certification.subtitle,
-    });
-  });
   const data = {
     "@context": "https://schema.org/",
     "@type": "Person",
@@ -47,13 +37,7 @@ function SeoHeader() {
     email: mail,
     telephone: contactPageData.phoneSection?.subtitle,
     sameAs: sameAs,
-    jobTitle: job?.title,
-    worksFor: job
-      ? {
-          "@type": "Organization",
-          name: job.company,
-        }
-      : undefined,
+    jobTitle: greeting.role,
     address: {
       "@type": "PostalAddress",
       addressLocality: contactPageData.addressSection?.locality,
@@ -62,7 +46,7 @@ function SeoHeader() {
       postalCode: contactPageData.addressSection?.postalCode,
       streetAddress: contactPageData.addressSection?.streetAddress,
     },
-    hasCredential: credentials,
+    award: awards,
   };
   return (
     <Helmet>
