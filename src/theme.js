@@ -195,4 +195,24 @@ export const materialTealTheme = {
   splashBg: "#05505E",
 };
 
-export const chosenTheme = blueTheme;
+// Slate neutrals with a single indigo accent. The extra keys (surface,
+// border, accent, accentSoft) are exposed as CSS variables by global.js.
+export const professionalTheme = {
+  body: "#F8FAFC",
+  text: "#0F172A",
+  expTxtColor: "#0F172A",
+  highlight: "#EEF2FF",
+  dark: "#0F172A",
+  secondaryText: "#475569",
+  imageHighlight: "#4338CA",
+  compImgHighlight: "#E2E8F0",
+  jacketColor: "#6366F1",
+  headerColor: "#4338CA22",
+  splashBg: "#0F172A",
+  surface: "#FFFFFF",
+  border: "#E2E8F0",
+  accent: "#4338CA",
+  accentSoft: "#EEF2FF",
+};
+
+export const chosenTheme = professionalTheme;
