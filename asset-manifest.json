@@ -1,18 +1,19 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.ebd92d32.chunk.css",
-    "main.js": "/portfolio/static/js/main.5db24b1d.chunk.js",
-    "main.js.map": "/portfolio/static/js/main.5db24b1d.chunk.js.map",
+    "main.css": "/portfolio/static/css/main.8a48796a.chunk.css",
+    "main.js": "/portfolio/static/js/main.c643ce7c.chunk.js",
+    "main.js.map": "/portfolio/static/js/main.c643ce7c.chunk.js.map",
     "runtime-main.js": "/portfolio/static/js/runtime-main.aa1db941.js",
     "runtime-main.js.map": "/portfolio/static/js/runtime-main.aa1db941.js.map",
-    "static/js/2.6feac67e.chunk.js": "/portfolio/static/js/2.6feac67e.chunk.js",
-    "static/js/2.6feac67e.chunk.js.map": "/portfolio/static/js/2.6feac67e.chunk.js.map",
+    "static/js/2.ce47019c.chunk.js": "/portfolio/static/js/2.ce47019c.chunk.js",
+    "static/js/2.ce47019c.chunk.js.map": "/portfolio/static/js/2.ce47019c.chunk.js.map",
     "index.html": "/portfolio/index.html",
-    "precache-manifest.441ffc6b028555a7e6dc31ffc3575bc5.js": "/portfolio/precache-manifest.441ffc6b028555a7e6dc31ffc3575bc5.js",
+    "precache-manifest.b8f5f8886403f2ef220198961a980ba9.js": "/portfolio/precache-manifest.b8f5f8886403f2ef220198961a980ba9.js",
     "service-worker.js": "/portfolio/service-worker.js",
-    "static/css/main.ebd92d32.chunk.css.map": "/portfolio/static/css/main.ebd92d32.chunk.css.map",
+    "static/css/main.8a48796a.chunk.css.map": "/portfolio/static/css/main.8a48796a.chunk.css.map",
     "static/media/index.css": "/portfolio/static/media/Montserrat-Regular.ee653992.ttf",
-    "static/media/Sley_Hortes_Resume.pdf": "/portfolio/static/media/Sley_Hortes_Resume.c6845d62.pdf",
+    "static/media/Sley_Hortes_Resume.pdf": "/portfolio/static/media/Sley_Hortes_Resume.71baa797.pdf",
+    "static/media/Sley_Hortes_Resume_zh-TW.pdf": "/portfolio/static/media/Sley_Hortes_Resume_zh-TW.a08d2b87.pdf",
     "static/media/address_image.svg": "/portfolio/static/media/address_image.16559172.svg",
     "static/media/animated_logo.svg": "/portfolio/static/media/animated_logo.dcd6dee2.svg",
     "static/media/blogs_image.svg": "/portfolio/static/media/blogs_image.058eca4c.svg",
@@ -56,8 +57,8 @@
   },
   "entrypoints": [
     "static/js/runtime-main.aa1db941.js",
-    "static/js/2.6feac67e.chunk.js",
-    "static/css/main.ebd92d32.chunk.css",
-    "static/js/main.5db24b1d.chunk.js"
+    "static/js/2.ce47019c.chunk.js",
+    "static/css/main.8a48796a.chunk.css",
+    "static/js/main.c643ce7c.chunk.js"
   ]
 }
