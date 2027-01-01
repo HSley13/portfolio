@@ -4,7 +4,7 @@
 const seo = {
   title: "Sley HORTES' Portfolio",
   description:
-    "Software Engineer with hands-on experience building complete systems across multiple domains: distributed systems, high-performance C++ backends, real-time 3D simulation and robotics, computer vision and deep learning, cross-platform mobile apps and full-stack web platforms.",
+    "Software Engineer who builds complete systems end to end, from distributed AI clusters and real-time robotics simulation to award-winning computer vision.",
   og: {
     title: "Sley HORTES Portfolio",
     type: "website",
@@ -18,7 +18,7 @@ const greeting = {
   logo_name: "SleyHortes",
   nickname: "",
   subTitle:
-    "Software Engineer who builds complete systems across multiple domains: distributed systems, high-performance C++ backends, real-time 3D simulation and robotics, computer vision and deep learning, cross-platform mobile apps and full-stack web platforms. Most recently, a self-balancing AI cluster that moves work out of tasks already running on a slowed machine, live on a Raspberry Pi, and before it a humanoid robot simulator with hand-derived physics and webcam control. Proficient in C++, Go, TypeScript, and Python, with a strong emphasis on clean architecture and thorough testing.",
+    "I build complete systems end to end, from a self-balancing AI cluster running live on a Raspberry Pi to a humanoid robot simulator with hand-derived physics. My gesture-recognition work, Maestro, won a Best Paper Award at ICKII 2026. I write C++, Go, TypeScript and Python, and I care about clean architecture and tests that actually catch things.",
   resumeLink: "",
   portfolio_repository: "https://github.com/HSley13/portfolio",
   githubProfile: "https://github.com/HSley13",
