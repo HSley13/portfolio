@@ -1,85 +1,50 @@
-.skills-main-div {
+.skill-card {
   display: flex;
-  overflow: hidden;
+  flex-direction: column;
+  height: 100%;
 }
 
-.skills-header {
-  font-size: 60px;
-  line-height: normal;
-  font-family: "Google Sans Regular";
-  text-align: center;
-}
-
-.skills-text {
+.skill-card-title {
+  margin: 0 0 14px;
+  font-family: "Google Sans Bold";
   font-size: 20px;
+  color: var(--text);
 }
 
-.skills-text-div {
-  margin-left: 50px;
+.skill-card-points {
+  margin: 0 0 20px;
+  padding-left: 18px;
   font-family: "Google Sans Regular";
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
-.skills-main-div > * {
-  flex: 1;
-  margin-bottom: 30px;
+.skill-card-points li + li {
+  margin-top: 6px;
 }
 
-.skills-image-div > * {
-  max-width: 100%;
-  height: auto;
-  margin-top: 100px;
+.skill-card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
 }
 
-.skills-heading {
-  font-size: 56px;
-  font-weight: 400;
-  font-family: "Google Sans Regular";
-  line-height: normal;
+.skill-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  font-family: "Google Sans Medium";
+  font-size: 13px;
+  color: var(--text);
 }
 
-/* Media Query */
-@media (max-width: 1380px) {
-  .skills-heading {
-    font-size: 40px;
-  }
-  .skills-header {
-    font-size: 50px;
-  }
-  /* .skills-image-div > img {
-    margin-top: 0px;
-  } */
-}
-@media (max-width: 768px) {
-  .skills-heading {
-    font-size: 30px;
-    text-align: center;
-  }
-  .skills-header {
-    font-size: 30px;
-  }
-  .greeting-text-p {
-    font-size: 16px;
-    line-height: normal;
-  }
-  .skills-main-div {
-    flex-direction: column;
-  }
-  .skills-text-div {
-    margin-left: 0px;
-    margin: 20px;
-  }
-  .skills-text {
-    font-size: 16px;
-  }
-  .skills-text-subtitle {
-    font-size: 16px;
-    text-align: center;
-  }
-  .skills-image-div {
-    /* display: none; */
-    order: 2;
-  }
-  .skills-image-div > * {
-    margin-top: 0px;
-  }
+.skill-tool .iconify {
+  width: 15px;
+  height: 15px;
 }

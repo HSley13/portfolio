@@ -1,141 +1,151 @@
-.main {
-  width: 90%;
-  padding: 20px 10px;
-  margin: 0px auto;
-  margin-top: 4rem;
-}
-.greet-main {
-  width: 90%;
-  padding: 20px 10px;
-  margin: 0px auto;
-  margin-top: 2rem;
+.hero {
+  padding: 72px 0 40px;
+  background: radial-gradient(
+      1200px 500px at 85% -10%,
+      var(--accent-soft) 0%,
+      transparent 60%
+    ),
+    var(--bg);
 }
 
-.gretting-main {
-  width: 90%;
-  padding: 20px 10px;
-  margin: 0px auto;
-}
-
-.greeting-main {
-  display: flex;
-}
-
-.greeting-main > * {
-  flex: 1;
-  margin-bottom: 30px;
-}
-.button-greeting-div {
-  display: flex;
-  margin-top: 20px;
-}
-
-.greeting-text {
-  margin-top: 80px;
-  font-size: 70px;
-  line-height: 1.1;
-  font-family: "Google Sans Bold";
-}
-
-.greeting-nickname {
-  font-size: 30px;
-  line-height: 0px;
-  font-family: "Google Sans Bold Italic";
-}
-
-.greeting-text-p {
-  font-size: 40px;
-  line-height: 40px;
-  margin-right: 40px;
-  font-family: "Google Sans Medium";
-}
-
-.greeting-image-div {
-  display: flex;
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
+  gap: 56px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: "Google Sans Medium";
+  font-size: 14px;
+}
+
+.hero-name {
+  margin: 0 0 18px;
+  font-family: "Google Sans Bold";
+  font-size: 60px;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+
+.hero-intro {
+  max-width: 620px;
+  margin: 0 0 28px;
+  font-family: "Google Sans Regular";
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.hero-social {
+  display: flex;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.hero-social a {
+  font-size: 22px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.hero-social a:hover {
+  color: var(--accent);
 }
 
 .hero-photo-wrap {
   position: relative;
   width: 100%;
-  max-width: 360px;
+  max-width: 340px;
+  margin-left: auto;
 }
 
 .hero-photo-backdrop {
   position: absolute;
-  top: 24px;
-  left: 24px;
+  top: 20px;
+  left: 20px;
   width: 100%;
   height: 100%;
-  border-radius: 28px;
-  z-index: 0;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
+  opacity: 0.18;
 }
 
 .hero-photo {
   position: relative;
-  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 28px;
-  border: 6px solid;
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 20px 40px -20px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.45);
 }
 
-/* Media Query */
-@media (max-width: 1380px) {
-  .greeting-text {
-    font-size: 50px;
-  }
-  .greeting-text-p {
-    font-size: 20px;
-  }
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 56px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
-@media (max-width: 768px) {
-  .button-greeting-div {
-    justify-content: space-around;
-  }
-  .greeting-text {
-    font-size: 30px;
-    margin-top: 0px;
-    text-align: center;
-  }
-  .greeting-nickname {
-    font-size: 25px;
-    text-align: center;
-  }
-  .greeting-text-p {
-    font-size: 16px;
-    margin-right: 0px;
-    line-height: normal;
-    text-align: center;
-  }
-  .greeting-main {
-    display: block;
-  }
 
-  .portfolio-repo-btn-div {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 12px;
+}
 
+.hero-stat + .hero-stat {
+  border-left: 1px solid var(--border);
+}
+
+.hero-stat-value {
+  font-family: "Google Sans Bold";
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.hero-stat-label {
+  font-family: "Google Sans Regular";
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 40px 0 24px;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
   .hero-photo-wrap {
-    max-width: 240px;
-    margin: 30px auto 0;
+    order: -1;
+    max-width: 200px;
+    margin: 0;
   }
-
-  .hero-photo-backdrop {
-    top: 16px;
-    left: 16px;
-    border-radius: 20px;
+  .hero-name {
+    font-size: 40px;
   }
-
-  .hero-photo {
-    border-radius: 20px;
-    border-width: 4px;
+  .hero-intro {
+    font-size: 17px;
+  }
+  .hero-stats {
+    margin-top: 36px;
+  }
+  .hero-stat-value {
+    font-size: 26px;
   }
 }

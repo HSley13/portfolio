@@ -1,0 +1,42 @@
+.home-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px 40px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--text) 0%, #312e81 100%);
+  color: #ffffff;
+}
+
+.home-cta-title {
+  margin: 0 0 8px;
+  font-family: "Google Sans Bold";
+  font-size: 26px;
+}
+
+.home-cta-text {
+  margin: 0;
+  font-family: "Google Sans Regular";
+  font-size: 16px;
+  line-height: 1.6;
+  color: #c7d2fe;
+}
+
+.home-cta-btn.btn-primary {
+  background: #ffffff;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.home-cta-btn.btn-primary:hover {
+  background: var(--accent-soft);
+}
+
+@media (max-width: 680px) {
+  .home-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+}
