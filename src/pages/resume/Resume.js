@@ -3,11 +3,19 @@ import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import { Fade } from "react-reveal";
 import "./Resume.css";
-import myResumePdf from "../../assets/docs/Sley_Hortes_Resume.pdf";
+import resumeEnPdf from "../../assets/docs/Sley_Hortes_Resume.pdf";
+import resumeZhPdf from "../../assets/docs/Sley_Hortes_Resume_zh-TW.pdf";
 import { Document, Page, pdfjs } from "react-pdf";
 import Button from "../../components/button/Button";
 import TopButton from "../../components/topButton/TopButton";
 import { LocaleContext } from "../../i18n/LocaleContext";
+
+// Labels are in their own language so each is readable whatever the site
+// language is. Spanish visitors get the English version.
+const RESUME_VERSIONS = [
+  { code: "en", label: "English", file: resumeEnPdf },
+  { code: "zh-TW", label: "中文", file: resumeZhPdf },
+];
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
@@ -22,6 +30,7 @@ export default class ResumePage extends Component {
       currentPage: 1,
       isLoading: true,
       error: null,
+      chosenVersion: null,
     };
   }
 
@@ -65,6 +74,23 @@ export default class ResumePage extends Component {
     });
   };
 
+  // Follows the site language until the visitor picks a version explicitly.
+  currentVersion() {
+    const code =
+      this.state.chosenVersion ||
+      (this.context.locale === "zh-TW" ? "zh-TW" : "en");
+    return RESUME_VERSIONS.find((v) => v.code === code);
+  }
+
+  selectVersion = (code) => {
+    this.setState({
+      chosenVersion: code,
+      currentPage: 1,
+      isLoading: true,
+      error: null,
+    });
+  };
+
   goToPreviousPage = () => {
     this.setState((prevState) => ({
       currentPage: Math.max(prevState.currentPage - 1, 1),
@@ -81,6 +107,7 @@ export default class ResumePage extends Component {
     const theme = this.props.theme;
     const { pageWidth, numPages, currentPage, isLoading, error } = this.state;
     const { t } = this.context;
+    const version = this.currentVersion();
 
     return (
       <div className="page resume-main">
@@ -88,12 +115,34 @@ export default class ResumePage extends Component {
         <div className="resume-view">
           <Fade bottom duration={2000} distance="40px">
             <div>
-              {/* Download Button */}
+              {/* Language Switch + Download Button */}
               <div className="download-btn">
+                <div
+                  className="resume-version-switch"
+                  role="group"
+                  aria-label={t("resume.version")}
+                >
+                  {RESUME_VERSIONS.map((v) => (
+                    <button
+                      key={v.code}
+                      type="button"
+                      className={
+                        "resume-version-btn" +
+                        (v.code === version.code
+                          ? " resume-version-btn-active"
+                          : "")
+                      }
+                      aria-pressed={v.code === version.code}
+                      onClick={() => this.selectVersion(v.code)}
+                    >
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
                 <Button
                   text={t("resume.downloadResume")}
                   newTab={true}
-                  href={myResumePdf}
+                  href={version.file}
                   theme={theme}
                 />
               </div>
@@ -139,7 +188,7 @@ export default class ResumePage extends Component {
               {!error && (
                 <div className="resume-page">
                   <Document
-                    file={myResumePdf}
+                    file={version.file}
                     onLoadSuccess={this.onDocumentLoadSuccess}
                     onLoadError={this.onDocumentLoadError}
                     loading={

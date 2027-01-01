@@ -68,6 +68,7 @@ const en = {
   },
   resume: {
     downloadResume: "📄 Download Resume",
+    version: "Résumé language",
     loading: "Loading resume...",
     failedToLoad: "Failed to load resume. Please try again later.",
     tryAgain: "Try Again",
@@ -149,6 +150,7 @@ const zhTW = {
   },
   resume: {
     downloadResume: "📄 下載履歷",
+    version: "履歷語言",
     loading: "履歷載入中...",
     failedToLoad: "履歷載入失敗，請稍後再試。",
     tryAgain: "重試",
@@ -233,6 +235,7 @@ const es = {
   },
   resume: {
     downloadResume: "📄 Descargar Currículum",
+    version: "Idioma del currículum",
     loading: "Cargando currículum...",
     failedToLoad:
       "No se pudo cargar el currículum. Inténtalo de nuevo más tarde.",
