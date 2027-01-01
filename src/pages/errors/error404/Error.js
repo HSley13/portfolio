@@ -11,26 +11,16 @@ export default class Error extends Component {
   static contextType = LocaleContext;
 
   render() {
-    const theme = this.props.theme;
     const { t } = this.context;
     return (
-      <div className="error-main">
+      <div className="page error-main">
         <Header theme={this.props.theme} />
         <div className="error-class">
           <Fade bottom duration={2000} distance="40px">
             <h1>{t("error404.woops")}</h1>
             <h1 className="error-404">{t("error404.code")}</h1>
             <p>{t("error404.message")}</p>
-            <Link
-              className="main-button"
-              to="/home"
-              style={{
-                color: theme.body,
-                backgroundColor: theme.text,
-                border: `solid 1px ${theme.text}`,
-                display: "inline-flex",
-              }}
-            >
+            <Link className="btn btn-primary" to="/home">
               {t("error404.goHome")}
             </Link>
           </Fade>

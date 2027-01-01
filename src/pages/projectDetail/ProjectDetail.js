@@ -146,23 +146,14 @@ class ProjectDetail extends Component {
 
     if (!project) {
       return (
-        <div className="project-detail-main">
+        <div className="page project-detail-main">
           <Header theme={theme} />
           <div className="project-detail-notfound">
             <Fade bottom duration={1000} distance="40px">
               <h1 style={{ color: theme.text }}>
                 {t("projectDetail.notFound")}
               </h1>
-              <Link
-                className="main-button"
-                to="/projects"
-                style={{
-                  color: theme.body,
-                  backgroundColor: theme.text,
-                  border: `solid 1px ${theme.text}`,
-                  display: "inline-flex",
-                }}
-              >
+              <Link className="btn btn-primary" to="/projects">
                 {t("projectDetail.backToProjectsButton")}
               </Link>
             </Fade>
@@ -178,7 +169,7 @@ class ProjectDetail extends Component {
     this.currentImageCount = images.length;
 
     return (
-      <div className="project-detail-main">
+      <div className="page project-detail-main">
         <Header theme={theme} />
         <div className="project-detail-content">
           <Fade bottom duration={1000} distance="40px">
