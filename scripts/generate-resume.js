@@ -181,11 +181,11 @@ const EducationSection = () =>
     )
   );
 
-const ExperienceSection = () =>
+const AchievementsSection = () =>
   e(
     View,
     null,
-    SectionHeading("Experience"),
+    SectionHeading("Achievements"),
     ...experience.sections
       .filter((section) => section.experiences.length > 0)
       .map((section, sIdx) =>
@@ -297,7 +297,7 @@ const ResumeDocument = () =>
           .join("  •  ")
       ),
       e(EducationSection),
-      e(ExperienceSection),
+      e(AchievementsSection),
       e(SkillsSection),
       e(LanguagesSection),
       e(ProjectsSection)

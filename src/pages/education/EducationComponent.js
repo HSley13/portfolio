@@ -1,52 +1,77 @@
-import React, { Component } from "react";
+import React from "react";
+import { Fade } from "react-reveal";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
+import PageHeader from "../../components/pageHeader/PageHeader";
 import TopButton from "../../components/topButton/TopButton";
-import Educations from "../../containers/education/Educations";
-import Certifications from "../../containers/certifications/Certifications";
-import CompetitiveSites from "../../components/competitiveSites/CompetitiveSites";
-import EducationImg from "./EducationImg";
-import { LocaleContext } from "../../i18n/LocaleContext";
+import { useLocale } from "../../i18n/LocaleContext";
 import "./EducationComponent.css";
-import { Fade } from "react-reveal";
 
-class Education extends Component {
-  static contextType = LocaleContext;
-
-  render() {
-    const theme = this.props.theme;
-    const { competitiveSites, certifications } = this.context.portfolio;
-    const { t } = this.context;
-    return (
-      <div className="education-main">
-        <Header theme={this.props.theme} />
-        <div className="basic-education">
-          <Fade bottom duration={2000} distance="40px">
-            <div className="heading-div">
-              <div className="heading-img-div">
-                <EducationImg theme={theme} />
-              </div>
-              <div className="heading-text-div">
-                <h1 className="heading-text" style={{ color: theme.text }}>
-                  {t("education.heading")}
-                </h1>
-                <h3 className="heading-sub-text" style={{ color: theme.text }}>
-                  {t("education.subheading")}
-                </h3>
-                <CompetitiveSites logos={competitiveSites.competitiveSites} />
-              </div>
-            </div>
-          </Fade>
-          <Educations theme={this.props.theme} />
-          {certifications.certifications.length > 0 ? (
-            <Certifications theme={this.props.theme} />
-          ) : null}
+export default function Education(props) {
+  const { portfolio, t } = useLocale();
+  const { degrees, spokenLanguages } = portfolio;
+  return (
+    <div className="page">
+      <Header theme={props.theme} />
+      <PageHeader
+        eyebrow={t("education.eyebrow")}
+        title={t("education.heading")}
+        description={t("education.subheading")}
+      />
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title">{t("education.degrees")}</h2>
+          </div>
+          <div className="degree-list">
+            {degrees.degrees.map((degree) => (
+              <Fade key={degree.title} bottom duration={800} distance="20px">
+                <div className="card degree-card">
+                  <div className="degree-head">
+                    <div>
+                      <h3 className="degree-school">{degree.title}</h3>
+                      <p className="degree-program">{degree.subtitle}</p>
+                    </div>
+                    <span className="chip">{degree.duration}</span>
+                  </div>
+                  {degree.descriptions.map((line) => (
+                    <p key={line} className="degree-description">
+                      {line}
+                    </p>
+                  ))}
+                  {degree.website_link && (
+                    <a
+                      className="text-link"
+                      href={degree.website_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("education.visitWebsite")} ↗
+                    </a>
+                  )}
+                </div>
+              </Fade>
+            ))}
+          </div>
         </div>
-        <Footer theme={this.props.theme} />
-        <TopButton theme={this.props.theme} />
-      </div>
-    );
-  }
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title">{t("education.languages")}</h2>
+          </div>
+          <div className="language-grid">
+            {spokenLanguages.languages.map((lang) => (
+              <div key={lang.name} className="card language-card">
+                <span className="language-name">{lang.name}</span>
+                <span className="muted">{lang.level}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Footer theme={props.theme} />
+      <TopButton theme={props.theme} />
+    </div>
+  );
 }
-
-export default Education;

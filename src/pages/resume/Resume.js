@@ -83,7 +83,7 @@ export default class ResumePage extends Component {
     const { t } = this.context;
 
     return (
-      <div className="resume-main">
+      <div className="page resume-main">
         <Header theme={theme} />
         <div className="resume-view">
           <Fade bottom duration={2000} distance="40px">

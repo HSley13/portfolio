@@ -1,71 +1,76 @@
-.education-main {
-  width: 100%;
-}
-
-.basic-education {
-  margin-left: 5%;
-  margin-right: 5%;
-}
-
-.heading-div {
+.degree-list {
   display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.heading-div > * {
-  flex: 1;
+.degree-card {
+  border-left: 4px solid var(--accent);
 }
 
-.heading-img-div {
+.degree-head {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
-.heading-text-div {
-  text-align: center;
+.degree-school {
+  margin: 0 0 4px;
+  font-family: "Google Sans Bold";
+  font-size: 22px;
+  color: var(--text);
 }
 
-.heading-img-div > * {
-  max-width: 100%;
-  height: auto;
-}
-
-.heading-text {
-  font-size: 56px;
-  font-weight: 400;
+.degree-program {
+  margin: 0;
   font-family: "Google Sans Medium";
-  line-height: 1.1;
-  text-align: center;
-  margin-top: 100px;
+  font-size: 16px;
+  color: var(--muted);
 }
 
-.heading-sub-text {
-  font-size: 30px;
+.degree-head .chip {
+  white-space: nowrap;
+}
+
+.degree-description {
+  margin: 0 0 14px;
   font-family: "Google Sans Regular";
-  text-align: center;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
-@media (max-width: 1380px) {
-  .heading-text {
-    font-size: 50px;
-    margin-top: 80px;
-  }
-  .heading-sub-text {
-    font-size: 25px;
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.language-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  font-family: "Google Sans Regular";
+  font-size: 14px;
+}
+
+.language-name {
+  font-family: "Google Sans Bold";
+  font-size: 18px;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .language-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
-  .heading-text {
-    font-size: 30px;
-    margin-top: 20px;
-  }
-
-  .heading-sub-text {
-    font-size: 20px;
-  }
-
-  .heading-div {
+@media (max-width: 680px) {
+  .degree-head {
     flex-direction: column;
   }
 }

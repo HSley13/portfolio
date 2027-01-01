@@ -5,28 +5,52 @@
 
 const en = {
   nav: {
-    home: "Home",
-    education: "Education",
-    experience: "Experience",
+    about: "About",
     projects: "Projects",
-    contact: "Contact Me",
+    achievements: "Achievements",
+    education: "Education",
+    contact: "Contact",
+    resume: "Résumé",
   },
-  greeting: {
-    starButton: "⭐ Star Me On Github",
+  home: {
+    viewProjects: "View my projects",
+    viewResume: "View résumé",
+    statProjects: "Projects shipped",
+    statHonors: "Awards & competition wins",
+    statLanguages: "Spoken languages",
+    featuredEyebrow: "Selected work",
+    featuredTitle: "Featured projects",
+    allProjects: "All projects",
+    skillsEyebrow: "Expertise",
+    skillsTitle: "What I work with",
+    ctaTitle: "Let's build something together",
+    ctaText:
+      "Open to software engineering roles, internships and collaborations.",
+    ctaButton: "Get in touch",
   },
   education: {
+    eyebrow: "Background",
     heading: "Education",
-    subheading: "Basic Qualification and Certifications",
-    degreesReceived: "Degrees Received",
+    subheading:
+      "Academic background in computer science, plus the languages I work and study in.",
+    degrees: "Degrees",
+    languages: "Languages",
     visitWebsite: "Visit Website",
-    certifications: "Awards",
-    certificateLabel: "Certificate",
+  },
+  achievements: {
+    viewCertificate: "View certificate",
   },
   contact: {
-    seeMyResume: "See My Resume",
+    eyebrow: "Get in touch",
+    email: "Email",
+    location: "Location",
+    resumeTitle: "Résumé",
+    resumeText: "A one-page summary of my education, projects and skills.",
+    seeMyResume: "View résumé",
   },
   projects: {
-    moreProjects: "More Projects",
+    eyebrow: "Portfolio",
+    moreProjects: "More on GitHub",
     createdOn: "Created on {date}",
   },
   projectDetail: {
@@ -58,33 +82,55 @@ const en = {
     goHome: "Go Home",
   },
   footer: {
-    madeWithLoveBy: "Made with ❤️ by {name}",
+    copyright: "© {year} {name}. All rights reserved.",
   },
 };
 
 const zhTW = {
   nav: {
-    home: "首頁",
-    education: "學歷",
-    experience: "經歷",
+    about: "關於我",
     projects: "專案",
-    contact: "聯絡我",
+    achievements: "成就",
+    education: "學歷",
+    contact: "聯絡",
+    resume: "履歷",
   },
-  greeting: {
-    starButton: "⭐ 給這個作品集加顆星",
+  home: {
+    viewProjects: "查看我的專案",
+    viewResume: "查看履歷",
+    statProjects: "已完成專案",
+    statHonors: "獎項與競賽獲獎",
+    statLanguages: "使用語言",
+    featuredEyebrow: "精選作品",
+    featuredTitle: "精選專案",
+    allProjects: "所有專案",
+    skillsEyebrow: "專長",
+    skillsTitle: "技術領域",
+    ctaTitle: "一起打造些什麼吧",
+    ctaText: "歡迎軟體工程職缺、實習與合作機會。",
+    ctaButton: "與我聯絡",
   },
   education: {
+    eyebrow: "背景",
     heading: "學歷",
-    subheading: "基本學歷與證照",
-    degreesReceived: "學歷",
+    subheading: "資訊工程的學術背景，以及我工作與學習所使用的語言。",
+    degrees: "學位",
+    languages: "語言能力",
     visitWebsite: "造訪網站",
-    certifications: "獲獎紀錄",
-    certificateLabel: "證書",
+  },
+  achievements: {
+    viewCertificate: "查看證書",
   },
   contact: {
-    seeMyResume: "查看我的履歷",
+    eyebrow: "保持聯繫",
+    email: "電子郵件",
+    location: "所在地",
+    resumeTitle: "履歷",
+    resumeText: "一頁式整理我的學歷、專案與技能。",
+    seeMyResume: "查看履歷",
   },
   projects: {
+    eyebrow: "作品集",
     moreProjects: "更多專案",
     createdOn: "建立於 {date}",
   },
@@ -117,33 +163,58 @@ const zhTW = {
     goHome: "回首頁",
   },
   footer: {
-    madeWithLoveBy: "由 {name} 用 ❤️ 打造",
+    copyright: "© {year} {name}。保留所有權利。",
   },
 };
 
 const es = {
   nav: {
-    home: "Inicio",
-    education: "Educación",
-    experience: "Experiencia",
+    about: "Sobre mí",
     projects: "Proyectos",
-    contact: "Contáctame",
+    achievements: "Logros",
+    education: "Educación",
+    contact: "Contacto",
+    resume: "Currículum",
   },
-  greeting: {
-    starButton: "⭐ Dale una estrella en GitHub",
+  home: {
+    viewProjects: "Ver mis proyectos",
+    viewResume: "Ver currículum",
+    statProjects: "Proyectos entregados",
+    statHonors: "Premios y competencias ganadas",
+    statLanguages: "Idiomas",
+    featuredEyebrow: "Trabajo seleccionado",
+    featuredTitle: "Proyectos destacados",
+    allProjects: "Todos los proyectos",
+    skillsEyebrow: "Especialidades",
+    skillsTitle: "Con qué trabajo",
+    ctaTitle: "Construyamos algo juntos",
+    ctaText:
+      "Abierto a puestos de ingeniería de software, prácticas y colaboraciones.",
+    ctaButton: "Contáctame",
   },
   education: {
+    eyebrow: "Trayectoria",
     heading: "Educación",
-    subheading: "Formación y Certificaciones",
-    degreesReceived: "Títulos Obtenidos",
+    subheading:
+      "Formación académica en ciencias de la computación y los idiomas en los que trabajo y estudio.",
+    degrees: "Títulos",
+    languages: "Idiomas",
     visitWebsite: "Visitar Sitio Web",
-    certifications: "Premios",
-    certificateLabel: "Certificado",
+  },
+  achievements: {
+    viewCertificate: "Ver certificado",
   },
   contact: {
-    seeMyResume: "Ver Mi Currículum",
+    eyebrow: "Hablemos",
+    email: "Correo",
+    location: "Ubicación",
+    resumeTitle: "Currículum",
+    resumeText:
+      "Un resumen de una página de mi formación, proyectos y habilidades.",
+    seeMyResume: "Ver currículum",
   },
   projects: {
+    eyebrow: "Portafolio",
     moreProjects: "Más Proyectos",
     createdOn: "Creado el {date}",
   },
@@ -177,7 +248,7 @@ const es = {
     goHome: "Ir al Inicio",
   },
   footer: {
-    madeWithLoveBy: "Hecho con ❤️ por {name}",
+    copyright: "© {year} {name}. Todos los derechos reservados.",
   },
 };
 

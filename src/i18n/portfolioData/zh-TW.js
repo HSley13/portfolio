@@ -42,7 +42,6 @@ const skills = {
   data: [
     {
       title: "系統與後端",
-      fileName: "DataScienceImg",
       skills: [
         "使用 Drogon 與 Go 架構高效能的 C++ 後端與 REST API",
         "打造 local-first、支援併發的系統：無鎖訊號匯流排、規則引擎，以及透過 FUSE 實作的 POSIX 檔案系統",
@@ -78,7 +77,6 @@ const skills = {
     },
     {
       title: "全端開發",
-      fileName: "FullStackImg",
       skills: [
         "使用 React 與 TypeScript 打造具回應式設計的正式網頁前端",
         "使用 React Native（Expo）開發跨平台行動應用程式",
@@ -129,7 +127,6 @@ const skills = {
     },
     {
       title: "雲端與資料",
-      fileName: "CloudInfraImg",
       skills: [
         "在 AWS、GCP 與 Cloudflare 上部署並維運服務",
         "透過 GitHub Actions 執行全自動化的 CI/CD 流程",
@@ -181,10 +178,6 @@ const skills = {
   ],
 };
 
-const competitiveSites = {
-  competitiveSites: [],
-};
-
 const degrees = {
   degrees: [
     {
@@ -208,27 +201,6 @@ const degrees = {
   ],
 };
 
-const certifications = {
-  certifications: [
-    {
-      title: "最佳會議論文獎",
-      subtitle: "ICKII 2026 · IEEE 台南分會感測器委員會",
-      logo_path: "ickii_best_paper_award.png",
-      certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
-      alt_name: "ICKII 最佳論文獎",
-      color_code: "#FFFFFF",
-    },
-    {
-      title: "大學部專題展優等獎",
-      subtitle: "國立東華大學 資訊工程學系",
-      logo_path: "ndhu_excellence_award.png",
-      certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
-      alt_name: "東華大學優等獎",
-      color_code: "#FFFFFF",
-    },
-  ],
-};
-
 const spokenLanguages = {
   languages: [
     { name: "法文", level: "母語" },
@@ -239,29 +211,39 @@ const spokenLanguages = {
 };
 
 const experience = {
-  title: "經歷",
+  title: "成就",
   subtitle: "獎項與競賽",
-  description:
-    "我打造涵蓋 C++ 後端、行動應用程式與深度學習流程的生產系統。課業之餘，我也參與資料科學競賽。",
-  header_image_path: "experience.svg",
+  description: "在研究、工程與資料科學方面獲得的肯定，並附上原始證書。",
   sections: [
     {
-      title: "獎項",
-      work: true,
+      id: "awards",
+      title: "榮譽與獎項",
       experiences: [
         {
-          title: "大學部專題優良獎",
-          company: "國立東華大學",
+          title: "最佳會議論文獎",
+          company: "ICKII 2026 · IEEE 台南分會感測器委員會",
+          duration: "2026年8月",
+          location: "日本仙台",
+          description:
+            "以〈Maestro：輕量化手勢辨識系統，用於非接觸式簡報控制〉榮獲第九屆知識創新與發明國際研討會最佳論文獎。",
+          certificate_image: "ickii_best_paper_award.png",
+          certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
+        },
+        {
+          title: "大學部專題展優等獎",
+          company: "國立東華大學 資訊工程學系",
           company_url: "https://web.ndhu.edu.tw/",
           duration: "2026年5月",
           location: "台灣花蓮",
           description:
-            "以 Maestro 獲獎，一套雙流 BiLSTM 即時手勢辨識系統，用於免持簡報控制。",
-          color: "#9b1578",
+            "於資工系大學部專題展以 Maestro 獲獎，一套雙流 BiLSTM 即時手勢辨識系統，用於免持簡報控制。",
+          certificate_image: "ndhu_excellence_award.png",
+          certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
         },
       ],
     },
     {
+      id: "competitions",
       title: "競賽",
       experiences: [
         {
@@ -282,7 +264,7 @@ const experience = {
 const projectsHeader = {
   title: "專案",
   description:
-    "涵蓋 C++ 後端、行動與網頁全端平台，以及深度學習流程的生產系統，大多從零打造並完整上線。",
+    "精選作品，涵蓋分散式系統、機器人模擬、電腦視覺與全端應用，每一個都從設計、開發到上線一手完成。",
   avatar_image_path: "projects_image.svg",
 };
 
@@ -330,9 +312,7 @@ const portfolioData = {
   greeting,
   socialMediaLinks,
   skills,
-  competitiveSites,
   degrees,
-  certifications,
   spokenLanguages,
   experience,
   projectsHeader,

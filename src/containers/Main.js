@@ -1,9 +1,9 @@
 import React, { Component } from "react";
-import { Route, Switch, BrowserRouter } from "react-router-dom";
+import { Route, Switch, BrowserRouter, Redirect } from "react-router-dom";
 import Home from "../pages/home/HomeComponent";
 import Splash from "../pages/splash/Splash";
 import Education from "../pages/education/EducationComponent";
-import Experience from "../pages/experience/Experience";
+import Achievements from "../pages/achievements/Achievements";
 import Contact from "../pages/contact/ContactComponent";
 import Projects from "../pages/projects/Projects";
 import ProjectDetail from "../pages/projectDetail/ProjectDetail";
@@ -50,12 +50,13 @@ export default class Main extends Component {
             render={(props) => <Home {...props} theme={this.props.theme} />}
           />
           <Route
-            path="/experience"
+            path="/achievements"
             exact
             render={(props) => (
-              <Experience {...props} theme={this.props.theme} />
+              <Achievements {...props} theme={this.props.theme} />
             )}
           />
+          <Redirect from="/experience" to="/achievements" />
           <Route
             path="/education"
             render={(props) => (

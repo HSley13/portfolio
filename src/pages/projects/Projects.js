@@ -1,14 +1,12 @@
 import React, { Component } from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
+import PageHeader from "../../components/pageHeader/PageHeader";
 import GithubRepoCard from "../../components/githubRepoCard/GithubRepoCard";
 import PublicationCard from "../../components/publicationsCard/PublicationCard";
-import Button from "../../components/button/Button";
 import TopButton from "../../components/topButton/TopButton";
-import { Fade } from "react-reveal";
 import { LocaleContext } from "../../i18n/LocaleContext";
 import "./Projects.css";
-import ProjectsImg from "./ProjectsImg";
 
 class Projects extends Component {
   static contextType = LocaleContext;
@@ -23,76 +21,54 @@ class Projects extends Component {
     } = this.context.portfolio;
     const { projects, t } = this.context;
     return (
-      <div className="projects-main">
+      <div className="page">
         <Header theme={theme} />
-        <div className="basic-projects">
-          <Fade bottom duration={2000} distance="40px">
-            <div className="projects-heading-div">
-              <div className="projects-heading-img-div">
-                <ProjectsImg theme={theme} />
-              </div>
-              <div className="projects-heading-text-div">
-                <h1
-                  className="projects-heading-text"
-                  style={{ color: theme.text }}
-                >
-                  {projectsHeader.title}
-                </h1>
-                <p
-                  className="projects-header-detail-text subTitle"
-                  style={{ color: theme.secondaryText }}
-                >
-                  {projectsHeader["description"]}
-                </p>
-              </div>
-            </div>
-          </Fade>
-        </div>
-        <div className="repo-cards-div-main">
-          {projects.data.map((repo) => {
-            return <GithubRepoCard repo={repo} theme={theme} />;
-          })}
-        </div>
-        <Button
-          text={t("projects.moreProjects")}
-          className="project-button"
-          href={greeting.githubProfile}
-          newTab={true}
-          theme={theme}
+        <PageHeader
+          eyebrow={t("projects.eyebrow")}
+          title={projectsHeader.title}
+          description={projectsHeader.description}
         />
+        <section className="section">
+          <div className="container">
+            <div className="grid-3">
+              {projects.data.map((repo) => (
+                <GithubRepoCard key={repo.id} repo={repo} theme={theme} />
+              ))}
+            </div>
+            <div className="btn-row projects-more">
+              <a
+                className="btn btn-secondary"
+                href={greeting.githubProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-github"></i>
+                {t("projects.moreProjects")}
+              </a>
+            </div>
+          </div>
+        </section>
 
-        {/* Publications  */}
         {publications.data.length > 0 ? (
-          <div className="basic-projects">
-            <Fade bottom duration={2000} distance="40px">
-              <div className="publications-heading-div">
-                <div className="publications-heading-text-div">
-                  <h1
-                    className="publications-heading-text"
-                    style={{ color: theme.text }}
-                  >
-                    {publicationsHeader.title}
-                  </h1>
-                  <p
-                    className="projects-header-detail-text subTitle"
-                    style={{ color: theme.secondaryText }}
-                  >
-                    {publicationsHeader["description"]}
-                  </p>
+          <section className="section">
+            <div className="container">
+              <div className="section-head">
+                <div>
+                  <h2 className="section-title">{publicationsHeader.title}</h2>
+                  <p className="muted">{publicationsHeader.description}</p>
                 </div>
               </div>
-            </Fade>
-          </div>
+              <div className="grid-3">
+                {publications.data.map((pub) => (
+                  <PublicationCard key={pub.id} pub={pub} theme={theme} />
+                ))}
+              </div>
+            </div>
+          </section>
         ) : null}
 
-        <div className="repo-cards-div-main">
-          {publications.data.map((pub) => {
-            return <PublicationCard pub={pub} theme={theme} />;
-          })}
-        </div>
-
-        <Footer theme={this.props.theme} onToggle={this.props.onToggle} />
-        <TopButton theme={this.props.theme} />
+        <Footer theme={theme} />
+        <TopButton theme={theme} />
       </div>
     );
   }

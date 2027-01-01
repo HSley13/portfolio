@@ -42,7 +42,6 @@ const skills = {
   data: [
     {
       title: "Sistemas y Backend",
-      fileName: "DataScienceImg",
       skills: [
         "Diseño de backends de alto rendimiento en C++ y APIs REST con Drogon y Go",
         "Construcción de sistemas local-first y concurrentes: buses de señales sin bloqueo, motores de reglas y sistemas de archivos POSIX vía FUSE",
@@ -78,7 +77,6 @@ const skills = {
     },
     {
       title: "Desarrollo Full Stack",
-      fileName: "FullStackImg",
       skills: [
         "Construcción de interfaces web responsivas de producción con React y TypeScript",
         "Desarrollo de aplicaciones móviles multiplataforma con React Native (Expo)",
@@ -129,7 +127,6 @@ const skills = {
     },
     {
       title: "Nube y Datos",
-      fileName: "CloudInfraImg",
       skills: [
         "Despliegue y operación de servicios en AWS, GCP y Cloudflare",
         "Ejecución de pipelines de CI/CD totalmente automatizados con GitHub Actions",
@@ -181,10 +178,6 @@ const skills = {
   ],
 };
 
-const competitiveSites = {
-  competitiveSites: [],
-};
-
 const degrees = {
   degrees: [
     {
@@ -211,27 +204,6 @@ const degrees = {
   ],
 };
 
-const certifications = {
-  certifications: [
-    {
-      title: "Premio al Mejor Artículo de la Conferencia",
-      subtitle: "ICKII 2026 · IEEE Tainan Section Sensors Council",
-      logo_path: "ickii_best_paper_award.png",
-      certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
-      alt_name: "Premio al Mejor Artículo ICKII",
-      color_code: "#FFFFFF",
-    },
-    {
-      title: "Premio a la Excelencia en Proyecto de Grado",
-      subtitle: "Universidad Nacional Dong Hwa · CSIE",
-      logo_path: "ndhu_excellence_award.png",
-      certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
-      alt_name: "Premio a la Excelencia NDHU",
-      color_code: "#FFFFFF",
-    },
-  ],
-};
-
 const spokenLanguages = {
   languages: [
     { name: "Francés", level: "Nativo" },
@@ -242,29 +214,40 @@ const spokenLanguages = {
 };
 
 const experience = {
-  title: "Experiencia",
+  title: "Logros",
   subtitle: "Premios y Competencias",
   description:
-    "Construyo sistemas en producción que abarcan backends en C++, aplicaciones móviles y pipelines de deep learning. Además de mis estudios, compito en concursos de ciencia de datos.",
-  header_image_path: "experience.svg",
+    "Reconocimientos por trabajos de investigación, ingeniería y ciencia de datos, con los certificados originales adjuntos.",
   sections: [
     {
-      title: "Premios",
-      work: true,
+      id: "awards",
+      title: "Honores y Premios",
       experiences: [
         {
-          title: "Premio a la Excelencia en Proyecto de Pregrado",
-          company: "Universidad Nacional Dong Hwa",
+          title: "Premio al Mejor Artículo de la Conferencia",
+          company: "ICKII 2026 · IEEE Tainan Section Sensors Council",
+          duration: "ago. 2026",
+          location: "Sendai, Japón",
+          description:
+            "Mejor artículo en la 9.ª Conferencia Internacional de Innovación e Invención del Conocimiento por «Maestro: un sistema ligero de reconocimiento de gestos para el control de presentaciones sin contacto».",
+          certificate_image: "ickii_best_paper_award.png",
+          certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
+        },
+        {
+          title: "Premio a la Excelencia en Proyecto de Grado",
+          company: "Universidad Nacional Dong Hwa · CSIE",
           company_url: "https://web.ndhu.edu.tw/",
           duration: "mayo 2026",
           location: "Hualien, Taiwán",
           description:
-            "Premiado por Maestro, un sistema de clasificación de gestos en tiempo real de dos flujos BiLSTM para control de presentaciones manos libres.",
-          color: "#9b1578",
+            "Otorgado en la Exposición de Proyectos de Grado de CSIE por Maestro, un sistema de clasificación de gestos en tiempo real de dos flujos BiLSTM para control de presentaciones manos libres.",
+          certificate_image: "ndhu_excellence_award.png",
+          certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
         },
       ],
     },
     {
+      id: "competitions",
       title: "Competencias",
       experiences: [
         {
@@ -285,7 +268,7 @@ const experience = {
 const projectsHeader = {
   title: "Proyectos",
   description:
-    "Sistemas en producción que abarcan backends en C++, plataformas full-stack móviles y web, y pipelines de deep learning, la mayoría construidos y desplegados de principio a fin.",
+    "Trabajos seleccionados en sistemas distribuidos, simulación robótica, visión por computadora y aplicaciones full-stack, cada uno diseñado, construido y desplegado de principio a fin.",
   avatar_image_path: "projects_image.svg",
 };
 
@@ -333,9 +316,7 @@ const portfolioData = {
   greeting,
   socialMediaLinks,
   skills,
-  competitiveSites,
   degrees,
-  certifications,
   spokenLanguages,
   experience,
   projectsHeader,
