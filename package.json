@@ -39,6 +39,7 @@
     "@react-pdf/renderer": "^4.9.0",
     "dotenv": "^6.2.0",
     "esbuild-register": "^3.6.0",
+    "fontkit": "^2.0.4",
     "husky": "^4.2.5",
     "lint-staged": "^10.2.11",
     "prettier": "2.0.5"
