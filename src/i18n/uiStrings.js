@@ -19,7 +19,7 @@ const en = {
     subheading: "Basic Qualification and Certifications",
     degreesReceived: "Degrees Received",
     visitWebsite: "Visit Website",
-    certifications: "Certifications",
+    certifications: "Awards",
     certificateLabel: "Certificate",
   },
   contact: {
@@ -78,7 +78,7 @@ const zhTW = {
     subheading: "基本學歷與證照",
     degreesReceived: "學歷",
     visitWebsite: "造訪網站",
-    certifications: "證照",
+    certifications: "獲獎紀錄",
     certificateLabel: "證書",
   },
   contact: {
@@ -137,7 +137,7 @@ const es = {
     subheading: "Formación y Certificaciones",
     degreesReceived: "Títulos Obtenidos",
     visitWebsite: "Visitar Sitio Web",
-    certifications: "Certificaciones",
+    certifications: "Premios",
     certificateLabel: "Certificado",
   },
   contact: {

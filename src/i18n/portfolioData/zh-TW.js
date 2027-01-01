@@ -3,7 +3,7 @@
 const seo = {
   title: "Sley HORTES 的作品集",
   description:
-    "軟體工程師，擁有跨多個領域打造完整系統的實作經驗：分散式系統、高效能的 C++ 後端、即時 3D 模擬與機器人、電腦視覺與深度學習、跨平台行動應用程式，以及全端網頁平台。",
+    "軟體工程師，從頭到尾打造完整系統：從分散式 AI 叢集、即時機器人模擬，到獲獎的電腦視覺作品。",
   og: {
     title: "Sley HORTES 作品集",
     type: "website",
@@ -17,7 +17,7 @@ const greeting = {
   logo_name: "SleyHortes",
   nickname: "",
   subTitle:
-    "軟體工程師，跨多個領域打造完整系統：分散式系統、高效能的 C++ 後端、即時 3D 模擬與機器人、電腦視覺與深度學習、跨平台行動應用程式，以及全端網頁平台。最近的作品是一個能自我平衡的 AI 叢集，能把工作從變慢機器上已在執行的任務中移出，正在 Raspberry Pi 上即時運作；在那之前是一個具備手動推導物理引擎與網路攝影機控制的人形機器人模擬器。熟悉 C++、Go、TypeScript 與 Python，特別重視清晰的架構設計與完整的測試。",
+    "我從頭到尾打造完整的系統，從在 Raspberry Pi 上即時運作、能自我平衡的 AI 叢集，到具備手動推導物理引擎的人形機器人模擬器。我的手勢辨識作品 Maestro 榮獲 ICKII 2026 最佳論文獎。我使用 C++、Go、TypeScript 與 Python，重視清晰的架構，以及真正能抓出問題的測試。",
   resumeLink: "",
   portfolio_repository: "https://github.com/HSley13/portfolio",
   githubProfile: "https://github.com/HSley13",
@@ -209,7 +209,24 @@ const degrees = {
 };
 
 const certifications = {
-  certifications: [],
+  certifications: [
+    {
+      title: "最佳會議論文獎",
+      subtitle: "ICKII 2026 · IEEE 台南分會感測器委員會",
+      logo_path: "ickii_best_paper_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
+      alt_name: "ICKII 最佳論文獎",
+      color_code: "#FFFFFF",
+    },
+    {
+      title: "大學部專題展優等獎",
+      subtitle: "國立東華大學 資訊工程學系",
+      logo_path: "ndhu_excellence_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
+      alt_name: "東華大學優等獎",
+      color_code: "#FFFFFF",
+    },
+  ],
 };
 
 const spokenLanguages = {

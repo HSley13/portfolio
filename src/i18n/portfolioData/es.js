@@ -3,7 +3,7 @@
 const seo = {
   title: "Portafolio de Sley HORTES",
   description:
-    "Ingeniero de Software con experiencia práctica construyendo sistemas completos en múltiples dominios: sistemas distribuidos, backends de alto rendimiento en C++, simulación 3D en tiempo real y robótica, visión por computadora y deep learning, aplicaciones móviles multiplataforma y plataformas web full-stack.",
+    "Ingeniero de Software que construye sistemas completos de principio a fin, desde clústeres de IA distribuidos y simulación robótica en tiempo real hasta visión por computadora premiada.",
   og: {
     title: "Portafolio de Sley HORTES",
     type: "website",
@@ -17,7 +17,7 @@ const greeting = {
   logo_name: "SleyHortes",
   nickname: "",
   subTitle:
-    "Ingeniero de Software que construye sistemas completos en múltiples dominios: sistemas distribuidos, backends de alto rendimiento en C++, simulación 3D en tiempo real y robótica, visión por computadora y deep learning, aplicaciones móviles multiplataforma y plataformas web full-stack. Lo más reciente: un clúster de IA que se equilibra solo y saca trabajo de las tareas que ya corren en una máquina ralentizada, en vivo en una Raspberry Pi, y antes un simulador de robot humanoide con física derivada a mano y control por webcam. Con dominio de C++, Go, TypeScript y Python, y un fuerte énfasis en la arquitectura limpia y las pruebas exhaustivas.",
+    "Construyo sistemas completos de principio a fin, desde un clúster de IA que se equilibra solo y corre en vivo en una Raspberry Pi hasta un simulador de robot humanoide con física derivada a mano. Mi trabajo de reconocimiento de gestos, Maestro, ganó el Premio al Mejor Artículo en ICKII 2026. Programo en C++, Go, TypeScript y Python, y me importan la arquitectura limpia y las pruebas que de verdad detectan errores.",
   resumeLink: "",
   portfolio_repository: "https://github.com/HSley13/portfolio",
   githubProfile: "https://github.com/HSley13",
@@ -212,7 +212,24 @@ const degrees = {
 };
 
 const certifications = {
-  certifications: [],
+  certifications: [
+    {
+      title: "Premio al Mejor Artículo de la Conferencia",
+      subtitle: "ICKII 2026 · IEEE Tainan Section Sensors Council",
+      logo_path: "ickii_best_paper_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
+      alt_name: "Premio al Mejor Artículo ICKII",
+      color_code: "#FFFFFF",
+    },
+    {
+      title: "Premio a la Excelencia en Proyecto de Grado",
+      subtitle: "Universidad Nacional Dong Hwa · CSIE",
+      logo_path: "ndhu_excellence_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
+      alt_name: "Premio a la Excelencia NDHU",
+      color_code: "#FFFFFF",
+    },
+  ],
 };
 
 const spokenLanguages = {
