@@ -1,19 +1,30 @@
 import React from "react";
 import "./Footer.css";
-import { Fade } from "react-reveal";
 import { useLocale } from "../../i18n/LocaleContext";
-/* eslint-disable jsx-a11y/accessible-emoji */
 
-export default function Footer(props) {
+export default function Footer() {
   const { portfolio, t } = useLocale();
+  const year = new Date().getFullYear();
   return (
-    <div className="footer-div">
-      <Fade>
-        <p className="footer-text" style={{ color: props.theme.secondaryText }}>
-          {t("footer.madeWithLoveBy", { name: portfolio.greeting.title })}
+    <footer className="footer">
+      <div className="container footer-inner">
+        <p className="footer-text">
+          {t("footer.copyright", { year, name: portfolio.greeting.title })}
         </p>
-        {/* <ToggleSwitch theme={props.theme} onToggle={props.onToggle}/> */}
-      </Fade>
-    </div>
+        <div className="footer-links">
+          {portfolio.socialMediaLinks.map((media) => (
+            <a
+              key={media.name}
+              href={media.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={media.name}
+            >
+              <i className={`fab ${media.fontAwesomeIcon}`}></i>
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
   );
 }
