@@ -23,7 +23,7 @@ const {
   View,
   StyleSheet,
   Link,
-  render,
+  renderToBuffer,
 } = require("@react-pdf/renderer");
 
 const e = React.createElement;
@@ -74,11 +74,18 @@ const phone = contactPageData.phoneSection?.subtitle ?? "";
 const location = contactPageData.addressSection?.subtitle ?? "";
 const portfolioUrl = seo?.og?.url ?? greeting.portfolio_repository;
 
-const styles = StyleSheet.create({
+// The resume must stay on a single page. Every font size and vertical gap
+// below is multiplied by a scale factor; the document is rendered at
+// SCALES[0] first and shrunk step by step until it fits on one page. If it
+// still overflows at the smallest scale, generation fails so the overflow
+// is caught in CI instead of shipping a two-page resume.
+const SCALES = [1, 0.97, 0.94, 0.91, 0.88];
+
+const BASE_STYLES = {
   page: {
     paddingTop: 26,
     paddingBottom: 26,
-    paddingHorizontal: 42,
+    paddingHorizontal: 36,
     fontSize: 9.5,
     fontFamily: "Helvetica",
     color: "#1a1a1a",
@@ -146,7 +153,32 @@ const styles = StyleSheet.create({
     marginTop: 1,
     lineHeight: 1.2,
   },
-});
+};
+
+const SCALED_KEYS = [
+  "fontSize",
+  "marginTop",
+  "marginBottom",
+  "paddingTop",
+  "paddingBottom",
+];
+
+const scaleStyles = (scale) =>
+  StyleSheet.create(
+    Object.fromEntries(
+      Object.entries(BASE_STYLES).map(([name, style]) => [
+        name,
+        Object.fromEntries(
+          Object.entries(style).map(([key, value]) => [
+            key,
+            SCALED_KEYS.includes(key) ? value * scale : value,
+          ])
+        ),
+      ])
+    )
+  );
+
+let styles = scaleStyles(SCALES[0]);
 
 const Bullets = ({ items }) =>
   e(
@@ -304,12 +336,31 @@ const ResumeDocument = () =>
     )
   );
 
-fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+const countPages = (pdf) =>
+  (pdf.toString("latin1").match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
 
-render(e(ResumeDocument), OUTPUT_PATH)
-  .then(() => {
+const generate = async () => {
+  for (const scale of SCALES) {
+    styles = scaleStyles(scale);
+    const pdf = await renderToBuffer(e(ResumeDocument));
+    if (countPages(pdf) === 1) {
+      fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+      fs.writeFileSync(OUTPUT_PATH, pdf);
+      return scale;
+    }
+  }
+  throw new Error(
+    `content does not fit on one page even at ${
+      SCALES[SCALES.length - 1] * 100
+    }% scale; shorten the resume content`
+  );
+};
+
+generate()
+  .then((scale) => {
     console.log(
-      `Resume generated: ${path.relative(process.cwd(), OUTPUT_PATH)}`
+      `Resume generated: ${path.relative(process.cwd(), OUTPUT_PATH)} ` +
+        `(1 page, ${Math.round(scale * 100)}% scale)`
     );
   })
   .catch((err) => {
