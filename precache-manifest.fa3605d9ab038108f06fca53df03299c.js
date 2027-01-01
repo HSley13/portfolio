@@ -1,19 +1,19 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "940d19222d7ed9bd3a029f060ffaa265",
+    "revision": "470eb5d4f2916afe4bc620d1f6ccc759",
     "url": "/portfolio/index.html"
   },
   {
-    "revision": "ae877727a6f84fb278d6",
-    "url": "/portfolio/static/css/main.488af6ff.chunk.css"
+    "revision": "3669edf9a340d47a7e57",
+    "url": "/portfolio/static/css/main.ebd92d32.chunk.css"
   },
   {
-    "revision": "e51cb38af24c75829d0d",
-    "url": "/portfolio/static/js/2.e04fa6e0.chunk.js"
+    "revision": "aee343f34df8c44e2708",
+    "url": "/portfolio/static/js/2.6feac67e.chunk.js"
   },
   {
-    "revision": "ae877727a6f84fb278d6",
-    "url": "/portfolio/static/js/main.1d0f0b59.chunk.js"
+    "revision": "3669edf9a340d47a7e57",
+    "url": "/portfolio/static/js/main.1ce50a08.chunk.js"
   },
   {
     "revision": "e73ac9e279836ecdfedf",
@@ -52,8 +52,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/portfolio/static/media/Montserrat-Regular.ee653992.ttf"
   },
   {
-    "revision": "736d80c0e1fcde1d57059c6b2adb199e",
-    "url": "/portfolio/static/media/Sley_Hortes_Resume.736d80c0.pdf"
+    "revision": "3932f96ce9111e243f06e20c9fe602a5",
+    "url": "/portfolio/static/media/Sley_Hortes_Resume.3932f96c.pdf"
   },
   {
     "revision": "16559172ca1d4d552390b48f19e102ba",
