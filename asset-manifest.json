@@ -1,18 +1,18 @@
 {
   "files": {
     "main.css": "/portfolio/static/css/main.488af6ff.chunk.css",
-    "main.js": "/portfolio/static/js/main.f169267d.chunk.js",
-    "main.js.map": "/portfolio/static/js/main.f169267d.chunk.js.map",
+    "main.js": "/portfolio/static/js/main.1d0f0b59.chunk.js",
+    "main.js.map": "/portfolio/static/js/main.1d0f0b59.chunk.js.map",
     "runtime-main.js": "/portfolio/static/js/runtime-main.aa1db941.js",
     "runtime-main.js.map": "/portfolio/static/js/runtime-main.aa1db941.js.map",
-    "static/js/2.bd09df99.chunk.js": "/portfolio/static/js/2.bd09df99.chunk.js",
-    "static/js/2.bd09df99.chunk.js.map": "/portfolio/static/js/2.bd09df99.chunk.js.map",
+    "static/js/2.e04fa6e0.chunk.js": "/portfolio/static/js/2.e04fa6e0.chunk.js",
+    "static/js/2.e04fa6e0.chunk.js.map": "/portfolio/static/js/2.e04fa6e0.chunk.js.map",
     "index.html": "/portfolio/index.html",
-    "precache-manifest.07f1905f3040112652dace519f44bcc4.js": "/portfolio/precache-manifest.07f1905f3040112652dace519f44bcc4.js",
+    "precache-manifest.6a1c8c82b621fa36c445fc6af2324375.js": "/portfolio/precache-manifest.6a1c8c82b621fa36c445fc6af2324375.js",
     "service-worker.js": "/portfolio/service-worker.js",
     "static/css/main.488af6ff.chunk.css.map": "/portfolio/static/css/main.488af6ff.chunk.css.map",
     "static/media/index.css": "/portfolio/static/media/Montserrat-Regular.ee653992.ttf",
-    "static/media/Sley_Hortes_Resume.pdf": "/portfolio/static/media/Sley_Hortes_Resume.e9bab728.pdf",
+    "static/media/Sley_Hortes_Resume.pdf": "/portfolio/static/media/Sley_Hortes_Resume.736d80c0.pdf",
     "static/media/address_image.svg": "/portfolio/static/media/address_image.16559172.svg",
     "static/media/animated_logo.svg": "/portfolio/static/media/animated_logo.dcd6dee2.svg",
     "static/media/blogs_image.svg": "/portfolio/static/media/blogs_image.058eca4c.svg",
@@ -33,6 +33,7 @@
     "static/media/googleAssistant.jpg": "/portfolio/static/media/googleAssistant.0c8a4c11.jpg",
     "static/media/googleAssistant.svg": "/portfolio/static/media/googleAssistant.a6addc3f.svg",
     "static/media/ibm_logo.png": "/portfolio/static/media/ibm_logo.d3fccbe1.png",
+    "static/media/ickii_best_paper_award.png": "/portfolio/static/media/ickii_best_paper_award.96a40c8b.png",
     "static/media/iiitk_logo.png": "/portfolio/static/media/iiitk_logo.571a8584.png",
     "static/media/intel_logo.jpg": "/portfolio/static/media/intel_logo.29152cf7.jpg",
     "static/media/iu_logo.png": "/portfolio/static/media/iu_logo.60ed0bd3.png",
@@ -40,6 +41,7 @@
     "static/media/legato_logo.png": "/portfolio/static/media/legato_logo.c597fbde.png",
     "static/media/manOnTable.svg": "/portfolio/static/media/manOnTable.83ac24fb.svg",
     "static/media/muffito_logo.png": "/portfolio/static/media/muffito_logo.069938a8.png",
+    "static/media/ndhu_excellence_award.png": "/portfolio/static/media/ndhu_excellence_award.de9c3fb3.png",
     "static/media/nptel_logo.png": "/portfolio/static/media/nptel_logo.95a12a2b.png",
     "static/media/portfolio.gif": "/portfolio/static/media/portfolio.414dfbd9.gif",
     "static/media/programmer.svg": "/portfolio/static/media/programmer.5faf790b.svg",
@@ -54,8 +56,8 @@
   },
   "entrypoints": [
     "static/js/runtime-main.aa1db941.js",
-    "static/js/2.bd09df99.chunk.js",
+    "static/js/2.e04fa6e0.chunk.js",
     "static/css/main.488af6ff.chunk.css",
-    "static/js/main.f169267d.chunk.js"
+    "static/js/main.1d0f0b59.chunk.js"
   ]
 }

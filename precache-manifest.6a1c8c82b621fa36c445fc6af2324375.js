@@ -1,19 +1,19 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "61cf9c212aa6e8b91b3151af54220fe6",
+    "revision": "940d19222d7ed9bd3a029f060ffaa265",
     "url": "/portfolio/index.html"
   },
   {
-    "revision": "723412f68c5f104c1af6",
+    "revision": "ae877727a6f84fb278d6",
     "url": "/portfolio/static/css/main.488af6ff.chunk.css"
   },
   {
-    "revision": "50673210425931d632ba",
-    "url": "/portfolio/static/js/2.bd09df99.chunk.js"
+    "revision": "e51cb38af24c75829d0d",
+    "url": "/portfolio/static/js/2.e04fa6e0.chunk.js"
   },
   {
-    "revision": "723412f68c5f104c1af6",
-    "url": "/portfolio/static/js/main.f169267d.chunk.js"
+    "revision": "ae877727a6f84fb278d6",
+    "url": "/portfolio/static/js/main.1d0f0b59.chunk.js"
   },
   {
     "revision": "e73ac9e279836ecdfedf",
@@ -52,8 +52,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/portfolio/static/media/Montserrat-Regular.ee653992.ttf"
   },
   {
-    "revision": "e9bab728a34a64515a32e797988bd07e",
-    "url": "/portfolio/static/media/Sley_Hortes_Resume.e9bab728.pdf"
+    "revision": "736d80c0e1fcde1d57059c6b2adb199e",
+    "url": "/portfolio/static/media/Sley_Hortes_Resume.736d80c0.pdf"
   },
   {
     "revision": "16559172ca1d4d552390b48f19e102ba",
@@ -192,6 +192,10 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/portfolio/static/media/ibm_logo.d3fccbe1.png"
   },
   {
+    "revision": "96a40c8b1c3f9f23b76253bfe5b88b7e",
+    "url": "/portfolio/static/media/ickii_best_paper_award.96a40c8b.png"
+  },
+  {
     "revision": "571a8584e69ecfbe326c8b8385fbbf54",
     "url": "/portfolio/static/media/iiitk_logo.571a8584.png"
   },
@@ -218,6 +222,10 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
     "revision": "069938a84edd6ebf383c318e9feb5d4c",
     "url": "/portfolio/static/media/muffito_logo.069938a8.png"
+  },
+  {
+    "revision": "de9c3fb3e5ec0eb5eae84465392c166c",
+    "url": "/portfolio/static/media/ndhu_excellence_award.de9c3fb3.png"
   },
   {
     "revision": "95a12a2b8c3149cce2175679755c4b4d",
