@@ -209,7 +209,24 @@ const degrees = {
 };
 
 const certifications = {
-  certifications: [],
+  certifications: [
+    {
+      title: "最佳會議論文獎",
+      subtitle: "ICKII 2026 · IEEE 台南分會感測器委員會",
+      logo_path: "ickii_best_paper_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
+      alt_name: "ICKII 最佳論文獎",
+      color_code: "#FFFFFF",
+    },
+    {
+      title: "大學部專題展優等獎",
+      subtitle: "國立東華大學 資訊工程學系",
+      logo_path: "ndhu_excellence_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
+      alt_name: "東華大學優等獎",
+      color_code: "#FFFFFF",
+    },
+  ],
 };
 
 const spokenLanguages = {

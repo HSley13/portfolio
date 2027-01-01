@@ -212,7 +212,24 @@ const degrees = {
 };
 
 const certifications = {
-  certifications: [],
+  certifications: [
+    {
+      title: "Best Conference Paper Award",
+      subtitle: "ICKII 2026 · IEEE Tainan Section Sensors Council",
+      logo_path: "ickii_best_paper_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/ICKII_2026_Best_Conference_Paper_Award.pdf`,
+      alt_name: "ICKII Best Paper Award",
+      color_code: "#FFFFFF",
+    },
+    {
+      title: "Undergraduate Project Excellence Award",
+      subtitle: "National Dong Hwa University · CSIE",
+      logo_path: "ndhu_excellence_award.png",
+      certificate_link: `${process.env.PUBLIC_URL}/certificates/NDHU_CSIE_Excellence_Award.pdf`,
+      alt_name: "NDHU Excellence Award",
+      color_code: "#FFFFFF",
+    },
+  ],
 };
 
 const spokenLanguages = {
